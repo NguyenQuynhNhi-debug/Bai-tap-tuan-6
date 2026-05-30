@@ -1,0 +1,63 @@
+﻿@model IEnumerable<NguyenQuynhNhi_Buoi3.Models.Product>
+@{
+    ViewData["Title"] = "Product List";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Product Management</h2>
+        <a asp-action="Add" class="btn btn-success btn-lg px-4">
+            + Add New Product
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered align-middle shadow-sm">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th style="width: 80px;">Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th style="max-width: 200px;">Description</th>
+                    <th>Category</th>
+                    <th style="width: 200px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <img src="@product.ImageUrl" alt="@product.Name"
+                                     style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" />
+                            </td>
+                            <td class="fw-medium">@product.Name</td>
+                            <td>@product.Price.ToString("N0", new System.Globalization.CultureInfo("vi-VN")) đ</td>
+
+                            <td class="text-truncate" style="max-width: 200px;" title="@product.Description">
+                                @product.Description
+                            </td>
+
+                            <td>@product.Category?.Name</td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Display" asp-route-id="@product.Id" class="btn btn-sm btn-outline-info">View</a>
+                                    <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">No products found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
